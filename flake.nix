@@ -142,7 +142,7 @@
                   pipewire
                   libpulseaudio
                   gsettings-desktop-schemas
-                  gsettings-file-chooser
+                  thunar
                   glib-networking
                   libXcursor
                   libXi
