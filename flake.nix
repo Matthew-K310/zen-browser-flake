@@ -20,7 +20,7 @@
           system = pkgs.stdenv.hostPlatform.system;
         in
           pkgs.stdenv.mkDerivation {
-            pname = "glide";
+            pname = "zen-browser";
             inherit version;
             src = pkgs.fetchurl {
               url = "https://github.com/zen-browser/desktop/releases/download/${version}/zen.linux-${
@@ -96,7 +96,7 @@
                 fi
               done
 
-              makeWrapper $out/opt/zen-browser/zen-browser $out/bin/zen-browser \
+              makeWrapper $out/opt/zen-browser/zen $out/bin/zen \
                 --prefix LD_LIBRARY_PATH : "${lib.makeLibraryPath (with pkgs; [
                   glib
                   gdk-pixbuf
@@ -161,7 +161,7 @@
               cat > $out/share/applications/zen-browser.desktop << EOF
               [Desktop Entry]
               Name=Zen Browser
-              Exec=$out/bin/zen-browser %u
+              Exec=$out/bin/zen %u
               Icon=zen-browser
               Type=Application
               Categories=Network;WebBrowser;
@@ -178,7 +178,7 @@
               description = "A Firefox-based browser with a focus on customization.";
               homepage = "https://github.com/zen-browser/desktop";
               license = lib.licenses.mpl20;
-              mainProgram = "zen-browser";
+              mainProgram = "zen";
             };
           };
     in
