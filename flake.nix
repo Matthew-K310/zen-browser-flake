@@ -142,6 +142,7 @@
                   pipewire
                   libpulseaudio
                   gsettings-desktop-schemas
+                  gsettings-file-chooser
                   glib-networking
                   libXcursor
                   libXi
