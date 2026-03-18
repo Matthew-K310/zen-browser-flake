@@ -157,7 +157,7 @@
                 --prefix XDG_DATA_DIRS : "${pkgs.adwaita-icon-theme}/share" \
                 --set GDK_PIXBUF_MODULE_FILE "${pkgs.librsvg}/lib/gdk-pixbuf-2.0/2.10.0/loaders.cache" \
                 --set GTK_PATH "${pkgs.gtk3}/lib/gtk-3.0" \ 
-                --set GSETTINGS_SCHEMA_DIR "${pkgs.gsettings-desktop-schemas}/share/gsettings-schemas/${pkgs.gsettings-desktop-schemas.name}/glib-2.0/schemas" \
+                --set GSETTINGS_SCHEMA_DIR "${pkgs.gsettings-desktop-schemas}/share/gsettings-schemas/${pkgs.gsettings-desktop-schemas.name}/glib-2.0/schemas"
 
 
               mkdir -p $out/share/applications
