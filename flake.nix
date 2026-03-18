@@ -1,5 +1,5 @@
 {
-  description = "An extensible and keyboard-focused web browser";
+  description = "A Firefox-based browser with a focus on customization";
   inputs.nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
   outputs =
     inputs:
@@ -11,10 +11,10 @@
         "aarch64-linux"
       ];
       forAllSystems = lib.genAttrs platforms;
-      versionData = builtins.fromJSON (builtins.readFile ./glide-versions.json);
+      versionData = builtins.fromJSON (builtins.readFile ./zen-versions.json);
       version = versionData.version;
       linuxHashes = versionData.linuxHashes;
-      mkGlideLinux =
+      mkZenLinux =
         pkgs:
         let
           system = pkgs.stdenv.hostPlatform.system;
@@ -23,7 +23,7 @@
             pname = "glide";
             inherit version;
             src = pkgs.fetchurl {
-              url = "https://github.com/glide-browser/glide/releases/download/${version}/glide.linux-${
+              url = "https://github.com/zen-browser/desktop/releases/download/${version}/zen.linux-${
                 if system == "aarch64-linux" then "arm64" else "x86_64"
               }.tar.xz";
               sha256 = linuxHashes.${system};
@@ -86,17 +86,17 @@
             installPhase = ''
               runHook preInstall
 
-              mkdir -p $out/bin $out/opt/glide
-              cp -r ./* $out/opt/glide/
+              mkdir -p $out/bin $out/opt/zen-browser
+              cp -r ./* $out/opt/zen-browser/
 
-              for bin in glide glide-bin crashhelper glxtest pingsender; do
-                if [ -f "$out/opt/glide/$bin" ]; then
+              for bin in zen-browser zen-browser-bin crashhelper glxtest pingsender; do
+                if [ -f "$out/opt/zen-browser/$bin" ]; then
                   patchelf --set-interpreter "${pkgs.stdenv.cc.bintools.dynamicLinker}" \
-                    $out/opt/glide/$bin
+                    $out/opt/zen-browser/$bin
                 fi
               done
 
-              makeWrapper $out/opt/glide/glide $out/bin/glide \
+              makeWrapper $out/opt/zen-browser/zen-browser $out/bin/zen-browser \
                 --prefix LD_LIBRARY_PATH : "${lib.makeLibraryPath (with pkgs; [
                   glib
                   gdk-pixbuf
@@ -149,7 +149,7 @@
                   libXt
                   libXScrnSaver
                 ])}" \
-                --prefix LD_LIBRARY_PATH : "$out/opt/glide" \
+                --prefix LD_LIBRARY_PATH : "$out/opt/zen-browser" \
                 --prefix XDG_DATA_DIRS : "${pkgs.gsettings-desktop-schemas}/share/gsettings-schemas/${pkgs.gsettings-desktop-schemas.name}" \
                 --prefix XDG_DATA_DIRS : "${pkgs.gtk3}/share" \
                 --prefix XDG_DATA_DIRS : "${pkgs.hicolor-icon-theme}/share" \
@@ -158,27 +158,27 @@
                 --set GTK_PATH "${pkgs.gtk3}/lib/gtk-3.0"
 
               mkdir -p $out/share/applications
-              cat > $out/share/applications/glide.desktop << EOF
+              cat > $out/share/applications/zen-browser.desktop << EOF
               [Desktop Entry]
-              Name=Glide
-              Exec=$out/bin/glide %u
-              Icon=glide
+              Name=Zen Browser
+              Exec=$out/bin/zen-browser %u
+              Icon=zen-browser
               Type=Application
               Categories=Network;WebBrowser;
               MimeType=text/html;text/xml;application/xhtml+xml;application/xml;application/rss+xml;application/rdf+xml;x-scheme-handler/http;x-scheme-handler/https;
               EOF
 
               mkdir -p $out/share/pixmaps
-              cp $out/opt/glide/browser/chrome/icons/default/default128.png $out/share/pixmaps/glide.png
+              cp $out/opt/zen-browser/browser/chrome/icons/default/default128.png $out/share/pixmaps/zen-browser.png
 
               runHook postInstall
             '';
             meta = {
               inherit platforms;
-              description = "An extensible and keyboard-focused web browser built on Firefox";
-              homepage = "https://github.com/glide-browser/glide";
+              description = "A Firefox-based browser with a focus on customization.";
+              homepage = "https://github.com/zen-browser/desktop";
               license = lib.licenses.mpl20;
-              mainProgram = "glide";
+              mainProgram = "zen-browser";
             };
           };
     in
@@ -189,8 +189,8 @@
             pkgs = nixpkgs.legacyPackages.${system};
           in
             {
-              glide = mkGlideLinux pkgs;
-              default = self.packages.${system}.glide;
+              zen-browser = mkZenLinux pkgs;
+              default = self.packages.${system}.zen-browser;
             }
         );
       };
