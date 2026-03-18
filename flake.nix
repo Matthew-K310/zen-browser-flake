@@ -33,7 +33,7 @@
             nativeBuildInputs = with pkgs; [
               makeWrapper
               patchelf
-              wrapGAppsHook
+              wrapGAppsHook3
             ];
             buildInputs = with pkgs; [
               glib
