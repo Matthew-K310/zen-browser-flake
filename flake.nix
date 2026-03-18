@@ -89,7 +89,7 @@
               mkdir -p $out/bin $out/opt/zen-browser
               cp -r ./* $out/opt/zen-browser/
 
-              for bin in zen-browser zen-browser-bin crashhelper glxtest pingsender; do
+              for bin in zen zen-browser zen-browser-bin crashhelper glxtest pingsender; do
                 if [ -f "$out/opt/zen-browser/$bin" ]; then
                   patchelf --set-interpreter "${pkgs.stdenv.cc.bintools.dynamicLinker}" \
                     $out/opt/zen-browser/$bin
